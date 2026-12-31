@@ -8,7 +8,7 @@ describe("withNewPresetParts (saved recipes pick up new preset signals)", () => 
   const { "active_violation:hvac": _, ...oldSignals } = preset.signals;
   const saved = {
     ...preset,
-    signals: { ...oldSignals, "new_owner": { weight: 0 } },
+    signals: { ...oldSignals, "new_owner": { weight: 0 } } as typeof preset.signals,
     triggers: preset.triggers.filter((t) => t.kind !== "violation"),
     default_filters: { ...preset.default_filters, price_min: 150000, year_built_max: 1949 },
   };
